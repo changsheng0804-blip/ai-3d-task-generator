@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:三维任务:项目规范:2.0",
+  "title": "三维任务项目数据2.0",
+  "type": "object",
+  "required": ["格式版本", "项目类型", "元数据", "世界", "实体", "任务", "约束", "表现", "生成记录"],
+  "properties": {
+    "格式版本": { "const": "2.0" },
+    "项目类型": { "enum": ["八轴机械手", "环形空间站", "无人机厂房巡检", "通用三维任务"] },
+    "元数据": {
+      "type": "object",
+      "required": ["名称", "说明", "用途"],
+      "properties": {
+        "名称": { "type": "string", "minLength": 1 },
+        "说明": { "type": "string" },
+        "用途": { "type": "string" },
+        "生成来源": { "enum": ["人工", "内置样例", "AI生成", "旧项目迁移"] }
+      },
+      "additionalProperties": true
+    },
+    "世界": {
+      "type": "object",
+      "required": ["单位", "坐标方向", "边界"],
+      "properties": {
+        "单位": { "enum": ["毫米", "米"] },
+        "坐标方向": { "type": "string" },
+        "边界": { "$ref": "#/$defs/三维范围" },
+        "背景": { "type": "string" },
+        "地面": { "type": "boolean" },
+        "显示设置": { "type": "object" }
+      },
+      "additionalProperties": true
+    },
+    "实体": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/实体" }
+    },
+    "任务": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/任务" }
+    },
+    "约束": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/约束" }
+    },
+    "表现": {
+      "type": "object",
+      "required": ["轨迹默认显示", "界面语言"],
+      "properties": {
+        "轨迹默认显示": { "type": "boolean" },
+        "界面语言": { "const": "中文" },
+        "阶段说明": { "type": "array", "items": { "type": "object" } },
+        "相机预设": { "type": "array", "items": { "type": "object" } },
+        "局部指标": { "type": "array", "items": { "type": "object" } }
+      },
+      "additionalProperties": true
+    },
+    "生成记录": {
+      "type": "object",
+      "required": ["原始描述", "假设", "修正次数", "验证结果"],
+      "properties": {
+        "原始描述": { "type": "string" },
+        "假设": { "type": "array", "items": { "type": "string" } },
+        "修正次数": { "type": "integer", "minimum": 0, "maximum": 3 },
+        "验证结果": { "enum": ["待验证", "通过", "未通过"] }
+      },
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "向量3": {
+      "type": "array",
+      "prefixItems": [{ "type": "number" }, { "type": "number" }, { "type": "number" }],
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "三维范围": {
+      "type": "object",
+      "required": ["最小", "最大"],
+      "properties": { "最小": { "$ref": "#/$defs/向量3" }, "最大": { "$ref": "#/$defs/向量3" } },
+      "additionalProperties": false
+    },
+    "几何": {
+      "type": "object",
+      "required": ["类型"],
+      "properties": {
+        "类型": { "enum": ["装配组", "方盒", "圆柱", "球体", "圆环", "胶囊", "无人机", "机械臂", "空间站", "检测标记"] },
+        "尺寸": { "type": "array", "items": { "type": "number" } },
+        "材质": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "碰撞外形": {
+      "type": "object",
+      "required": ["形状"],
+      "properties": {
+        "形状": { "enum": ["方盒", "立柱", "球体", "对接环", "禁入体积"] },
+        "半尺寸": { "$ref": "#/$defs/向量3" },
+        "半径": { "type": "number", "minimum": 0 },
+        "半高": { "type": "number", "minimum": 0 },
+        "安全余量": { "type": "number", "minimum": 0 }
+      },
+      "additionalProperties": true
+    },
+    "实体": {
+      "type": "object",
+      "required": ["编号", "名称", "类别", "位置", "几何"],
+      "properties": {
+        "编号": { "type": "string", "minLength": 1 },
+        "名称": { "type": "string", "minLength": 1 },
+        "类别": { "enum": ["执行者", "操作对象", "固定设备", "检测目标", "区域"] },
+        "父级": { "type": ["string", "null"] },
+        "位置": { "$ref": "#/$defs/向量3" },
+        "旋转": { "$ref": "#/$defs/向量3" },
+        "几何": { "$ref": "#/$defs/几何" },
+        "执行者类型": { "enum": ["关节链执行者", "自由移动执行者", "旋转装配体"] },
+        "碰撞外形": { "$ref": "#/$defs/碰撞外形" },
+        "属性": { "type": "object" }
+      },
+      "additionalProperties": false
+    },
+    "动作": {
+      "type": "object",
+      "required": ["类型", "执行者"],
+      "properties": {
+        "类型": { "enum": ["接近", "抓取", "绑定", "抬升", "搬运", "穿越", "绕障", "巡航", "观察", "停留", "对准", "搜索", "插入", "锁定", "释放", "撤离", "返回", "完成", "安全暂停"] },
+        "执行者": { "type": "string" },
+        "目标": { "type": "string" },
+        "持续时间": { "type": "number", "minimum": 0 },
+        "参数": { "type": "object" }
+      },
+      "additionalProperties": false
+    },
+    "任务": {
+      "type": "object",
+      "required": ["编号", "名称", "原型", "阶段"],
+      "properties": {
+        "编号": { "type": "string" },
+        "名称": { "type": "string" },
+        "原型": { "enum": ["抓取搬运放置", "精密抓取对接", "巡检穿越返回", "展开组合分离"] },
+        "持续时间": { "type": "number", "minimum": 1 },
+        "阶段": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["编号", "名称", "动作"],
+            "properties": {
+              "编号": { "type": "string" },
+              "名称": { "type": "string" },
+              "动作": { "$ref": "#/$defs/动作" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "路径": { "type": "array", "items": { "type": "object" } },
+        "关键帧": { "type": "array", "items": { "type": "object" } },
+        "事件": { "type": "array", "items": { "type": "object" } }
+      },
+      "additionalProperties": true
+    },
+    "约束": {
+      "type": "object",
+      "required": ["编号", "类型"],
+      "properties": {
+        "编号": { "type": "string" },
+        "类型": { "enum": ["关节限位", "禁入区", "安全距离", "姿态", "方向", "速度", "对接精度", "观察距离", "停留时间"] },
+        "对象": { "type": "string" },
+        "目标": { "type": "string" },
+        "数值": { "type": "number" },
+        "单位": { "type": "string" },
+        "参数": { "type": "object" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": true
+}

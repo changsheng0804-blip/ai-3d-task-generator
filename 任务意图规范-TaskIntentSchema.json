@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "受控三维任务意图",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["状态", "任务原型", "执行者类型", "执行者名称", "场景类型", "场景规模", "演示时长", "目标数量", "安全距离", "最大速度", "巡检停留时间", "原始描述", "假设", "补充问题"],
+  "properties": {
+    "状态": { "enum": ["可生成", "需要补充"] },
+    "任务原型": { "enum": ["巡检穿越返回", "精密抓取对接"] },
+    "执行者类型": { "enum": ["自由移动执行者", "关节链执行者"] },
+    "执行者名称": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "场景类型": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "场景规模": { "enum": ["小型", "中型", "大型"] },
+    "演示时长": { "type": "number", "minimum": 20, "maximum": 60 },
+    "目标数量": { "type": "integer", "minimum": 1, "maximum": 6 },
+    "安全距离": { "type": "number", "minimum": 1, "maximum": 30 },
+    "最大速度": { "type": "number", "minimum": 0.1, "maximum": 40 },
+    "巡检停留时间": { "type": "number", "minimum": 0, "maximum": 10 },
+    "原始描述": { "type": "string", "minLength": 1, "maxLength": 2000 },
+    "假设": { "type": "array", "maxItems": 8, "items": { "type": "string", "maxLength": 120 } },
+    "补充问题": { "type": "array", "maxItems": 3, "items": { "type": "string", "maxLength": 120 } }
+  }
+}

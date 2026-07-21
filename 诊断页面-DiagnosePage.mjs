@@ -1,0 +1,13 @@
+import { createRequire } from "node:module";
+import { pathToFileURL } from "node:url";
+const require = createRequire(import.meta.url);
+const { chromium } = require("C:/Users/Administrator/.codex/skills/implicit-cad/scripts/packages/implicitjs/node_modules/playwright");
+const browser = await chromium.launch({ headless: true, args: ["--use-angle=swiftshader"] });
+const page = await browser.newPage({ viewport: { width: 1200, height: 800 } });
+const logs = [];
+page.on("pageerror", error => logs.push(`页面错误：${error.message}`));
+page.on("console", message => logs.push(`${message.type()}：${message.text()}`));
+await page.goto(pathToFileURL(process.argv[2]).href, { waitUntil: "load" });
+await page.waitForTimeout(1000);
+console.log(JSON.stringify({ title: await page.title(), canvas: await page.locator("canvas").count(), runtime: await page.evaluate(() => Boolean(window.三维装配)), body: (await page.locator("body").innerText()).slice(0, 300), logs }, null, 2));
+await browser.close();

@@ -1,0 +1,14 @@
+# 本机服务与运行缓存
+node_modules/
+npm-debug.log*
+
+# 向导每次生成的临时结果；内置正式案例仍保存在仓库根目录
+生成结果-GeneratedResults/
+
+# 本机环境与编辑器文件
+.env
+.env.*
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini

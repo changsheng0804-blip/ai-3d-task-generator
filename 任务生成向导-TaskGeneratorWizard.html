@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>智能三维任务生成向导</title>
+  <style>
+    :root{color-scheme:dark;--bg:#061018;--panel:#0b1a26;--line:#214052;--text:#eef8fb;--muted:#9ab1bf;--cyan:#43def1;--orange:#ff9c52;--danger:#ff7281}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0,#12334a 0,#061018 48%);color:var(--text);font-family:system-ui,"Microsoft YaHei",sans-serif}.shell{width:min(1040px,calc(100% - 28px));margin:28px auto 60px}.hero{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:20px}.hero h1{margin:0;font-size:clamp(24px,4vw,38px);font-weight:650}.hero p{margin:8px 0 0;color:var(--muted)}.mode{padding:7px 11px;border:1px solid #2e6f82;border-radius:999px;color:#bff7ff;background:#0b2a36}.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,.8fr);gap:16px}.card{border:1px solid var(--line);border-radius:15px;background:#0b1a26e8;padding:18px;box-shadow:0 16px 50px #0005}.card h2{margin:0 0 14px;font-size:16px}.field{display:grid;gap:7px;margin:13px 0}.field label{font-size:13px;color:#cde3ea}.field small{color:var(--muted)}textarea,input,select{width:100%;border:1px solid #2b5065;border-radius:9px;background:#07131d;color:var(--text);padding:11px 12px;font:inherit}textarea{min-height:180px;resize:vertical}select{min-height:44px}.options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}button,a.button{border:1px solid #326175;border-radius:9px;background:#102c3b;color:var(--text);padding:10px 14px;font:inherit;text-decoration:none;cursor:pointer}button.primary{background:var(--cyan);border-color:var(--cyan);color:#03202a;font-weight:700}button:disabled{opacity:.45;cursor:not-allowed}.steps{display:grid;gap:8px;margin-bottom:16px}.step{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:center;color:var(--muted)}.step i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);font-style:normal}.step.active{color:var(--text)}.step.active i,.step.done i{border-color:var(--cyan);color:var(--cyan);background:#0c2e39}.output{min-height:230px;padding:13px;border-radius:10px;background:#06131d;border:1px solid #183648;white-space:pre-wrap;line-height:1.6;color:#cce1e8;font-size:13px}.output.error{border-color:#8b3541;color:#ffd6db}.assumptions{margin-top:12px;padding-left:19px;color:var(--muted);font-size:13px}.files{display:grid;gap:8px;margin-top:12px}.files a{display:block;color:#baf4ff}.privacy{margin-top:14px;color:var(--muted);font-size:12px;line-height:1.6}.privacy strong{color:var(--orange)}@media(max-width:760px){.shell{margin-top:16px}.hero{align-items:start;flex-direction:column}.grid{grid-template-columns:1fr}.options{grid-template-columns:1fr}textarea{min-height:140px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero"><div><h1>智能三维任务生成向导</h1><p>用中文描述任务，生成受控项目数据、验证报告和离线三维演示。</p></div><span id="mode" class="mode">正在检查本机服务</span></header>
+    <div class="grid">
+      <section class="card">
+        <h2>任务描述</h2>
+        <div class="field"><label for="description">请说明执行者、环境、目标和限制</label><textarea id="description">无人机从维护区起飞，穿过中型厂房，避开固定设备和禁入区域，依次观察三个目标并安全返回。</textarea><small>也可输入：八轴机械手抓取能源核心，绕开障碍并完成精密对接。</small></div>
+        <div class="options">
+          <div class="field"><label for="scale">场景规模</label><select id="scale"><option>小型</option><option selected>中型</option><option>大型</option></select></div>
+          <div class="field"><label for="duration">演示时长</label><select id="duration"><option value="24">24秒</option><option value="32" selected>32秒</option><option value="45">45秒</option></select></div>
+          <div class="field"><label for="quality">画质</label><select id="quality"><option>低耗</option><option selected>高画质</option></select></div>
+        </div>
+        <div class="field"><label for="model">生成模型（技术标识）</label><input id="model" value="gpt-5.6-terra" autocomplete="off"></div>
+        <div class="field"><label for="key">OpenAI接口密钥（可不填）</label><input id="key" type="password" autocomplete="off" placeholder="不填写时使用内置样例分析"><small>密钥只存在于这个本机服务进程的本次请求中，不写入文件。</small></div>
+        <div class="actions"><button id="analyze" class="primary">分析任务</button><button id="confirm" disabled>确认假设</button><button id="generate" disabled>生成并验证</button></div>
+        <p class="privacy"><strong>范围说明：</strong>首期支持无人机厂房巡检和八轴机械手能源核心更换；生成结果用于三维演示，不代表真实物理或工业安全认证。</p>
+      </section>
+      <aside class="card">
+        <h2>生成进度</h2>
+        <div class="steps"><div class="step active" data-step="1"><i>1</i><span>分析任务</span></div><div class="step" data-step="2"><i>2</i><span>确认假设</span></div><div class="step" data-step="3"><i>3</i><span>生成并验证</span></div><div class="step" data-step="4"><i>4</i><span>打开结果</span></div></div>
+        <div id="output" class="output" aria-live="polite">请先检查任务描述，然后点击“分析任务”。</div>
+        <ul id="assumptions" class="assumptions"></ul>
+        <div id="files" class="files"></div>
+      </aside>
+    </div>
+  </main>
+  <script>
+    const $=id=>document.getElementById(id); let 当前意图=null;
+    const 设置=()=>({场景规模:$("scale").value,演示时长:Number($("duration").value),画质:$("quality").value});
+    const 请求体=()=>({描述:$("description").value.trim(),设置:设置(),apiKey:$("key").value,模型:$("model").value.trim()});
+    function 阶段(编号){document.querySelectorAll(".step").forEach((项,索引)=>{项.classList.toggle("done",索引+1<编号);项.classList.toggle("active",索引+1===编号)})}
+    function 显示(文字,错误=false){$("output").textContent=文字;$("output").classList.toggle("error",错误)}
+    async function 调用(路径,数据){const 响应=await fetch(路径,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(数据)});const 结果=await 响应.json();if(!响应.ok)throw new Error(结果.错误||"本机服务调用失败");return 结果}
+    fetch("/api/status").then(r=>r.json()).then(()=>{$("mode").textContent="本机服务已就绪"}).catch(()=>{$("mode").textContent="本机服务未连接"});
+    $("analyze").addEventListener("click",async()=>{try{阶段(1);$("analyze").disabled=true;显示("正在分析执行者、环境、目标和约束……");const 结果=await 调用("/api/analyze",请求体());当前意图=结果.意图;$("assumptions").replaceChildren(...(当前意图.假设||[]).map(文字=>{const li=document.createElement("li");li.textContent=文字;return li}));if(当前意图.补充问题?.length){显示(`还需要补充：\n${当前意图.补充问题.map((q,i)=>`${i+1}、${q}`).join("\n")}`);$("confirm").disabled=true}else{显示(`分析完成（${结果.模式}）\n任务原型：${当前意图.任务原型}\n执行者：${当前意图.执行者名称}\n目标数量：${当前意图.目标数量}\n请检查下方假设。`);$("confirm").disabled=false;阶段(2)}}catch(e){显示(e.message,true)}finally{$("analyze").disabled=false}});
+    $("confirm").addEventListener("click",()=>{阶段(3);$("generate").disabled=false;$("confirm").disabled=true;显示("假设已确认。点击“生成并验证”，系统将规划运动并检查碰撞、速度和任务完成条件。")});
+    $("generate").addEventListener("click",async()=>{try{$("generate").disabled=true;显示("正在编译场景、规划运动并执行最多三轮验证……");const 结果=await 调用("/api/generate",{...请求体(),意图:当前意图});if(结果.状态!=="通过")throw new Error(`验证未通过：${结果.错误}\n${JSON.stringify(结果.记录,null,2)}`);阶段(4);显示(`生成与验证已通过。\n实体数量：${结果.项目.实体.length}\n自动修正：${结果.项目.生成记录.修正次数}轮\n请选择下方文件打开。`);$("files").replaceChildren(...结果.文件.map(项=>{const a=document.createElement("a");a.href=项.地址;a.target="_blank";a.rel="noopener";a.textContent=`打开 ${项.文件}`;return a}))}catch(e){显示(e.message,true)}finally{$("generate").disabled=false}});
+  </script>
+</body>
+</html>

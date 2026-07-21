@@ -1,0 +1,23 @@
+name: 验证
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  数据与运动验证:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 取回代码
+        uses: actions/checkout@v4
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 检查脚本语法
+        run: npm run 检查
+      - name: 验证项目数据与运动
+        run: |
+          node 验证项目数据-ValidateProjects.mjs
+          node 运动安全验收-MotionSafetyAcceptance.mjs
+          node 通用生成链验收-UniversalPipelineAcceptance.mjs
