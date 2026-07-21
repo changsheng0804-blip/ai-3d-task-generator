@@ -5,7 +5,8 @@ on:
   pull_request:
 
 jobs:
-  数据与运动验证:
+  validate:
+    name: 数据与运动验证
     runs-on: ubuntu-latest
     steps:
       - name: 取回代码
