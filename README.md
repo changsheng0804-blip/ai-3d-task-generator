@@ -32,15 +32,18 @@
 
 ## 开发与验收
 
-需要 Node.js 22 或更高版本。执行下列命令前，请先在此目录打开终端。
+需要 Node.js 22 或更高版本。执行下列命令前，请先在此目录打开终端并安装项目依赖。
 
 ```powershell
+npm.cmd install
 npm run 生成
 npm run 验证
 npm run 浏览器验收
 ```
 
 `npm run 验证` 不依赖网络，覆盖项目数据、机械手运动安全、无人机路线和通用生成链。`npm run 浏览器验收` 会启动本机 Edge，检查离线运行、控制台错误、桌面与手机布局和帧率。
+
+在非 Codex 的 Windows 环境中，如浏览器库自动识别失败，可先执行 `npx playwright install`，再设置环境变量 `PLAYWRIGHT_MODULE=playwright` 后运行浏览器验收。
 
 ## 给 ChatGPT / Codex 的审查入口
 

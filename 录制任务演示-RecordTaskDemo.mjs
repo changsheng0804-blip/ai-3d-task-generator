@@ -2,7 +2,7 @@ import { mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-const { chromium } = await import("file:///C:/Users/Administrator/.codex/skills/implicit-cad/scripts/packages/implicitjs/node_modules/playwright/index.mjs");
+import { chromium } from "./浏览器运行库-PlaywrightLoader.mjs";
 const 目录 = dirname(fileURLToPath(import.meta.url));
 const 缓存目录 = join(目录, "录像缓存-VideoCache");
 const 输出文件 = join(目录, "八轴机械手能源核心任务-EightAxisRobotCoreMission.webm");

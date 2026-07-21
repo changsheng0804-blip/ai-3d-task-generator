@@ -10,5 +10,9 @@
     "浏览器验收": "node 浏览器验收-BrowserAcceptance.mjs && node 无人机浏览器验收-DroneBrowserAcceptance.mjs && node 跨类型加载验收-CrossTypeLoadingAcceptance.mjs",
     "检查": "node --check 装配运行时-AssemblyRuntime.js && node --check 通用任务核心-UniversalTaskCore.mjs && node --check 智能任务生成服务-AITaskGeneratorServer.mjs"
   },
+  "devDependencies": {
+    "playwright": "1.60.0",
+    "three": "0.160.0"
+  },
   "license": "MIT"
 }

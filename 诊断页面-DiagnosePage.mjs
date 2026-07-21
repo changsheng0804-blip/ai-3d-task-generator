@@ -1,7 +1,7 @@
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 const require = createRequire(import.meta.url);
-const { chromium } = require("C:/Users/Administrator/.codex/skills/implicit-cad/scripts/packages/implicitjs/node_modules/playwright");
+import { chromium } from "./浏览器运行库-PlaywrightLoader.mjs";
 const browser = await chromium.launch({ headless: true, args: ["--use-angle=swiftshader"] });
 const page = await browser.newPage({ viewport: { width: 1200, height: 800 } });
 const logs = [];

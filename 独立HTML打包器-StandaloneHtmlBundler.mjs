@@ -7,6 +7,7 @@ const 默认目录 = dirname(fileURLToPath(import.meta.url));
 async function 查找三维代码() {
   const 候选 = [
     process.env.THREE_PATH,
+    join(默认目录, "node_modules", "three", "build", "three.min.js"),
     "C:/Users/Administrator/.codex/skills/implicit-cad/scripts/packages/implicitjs/node_modules/three/build/three.min.js"
   ].filter(Boolean);
   for (const 路径 of 候选) {

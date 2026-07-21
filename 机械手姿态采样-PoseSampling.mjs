@@ -1,7 +1,7 @@
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-const { chromium } = await import("file:///C:/Users/Administrator/.codex/skills/implicit-cad/scripts/packages/implicitjs/node_modules/playwright/index.mjs");
+import { chromium } from "./浏览器运行库-PlaywrightLoader.mjs";
 const 目录 = dirname(fileURLToPath(import.meta.url));
 const 浏览器 = await chromium.launch({ channel: "msedge", headless: true });
 const 页面 = await 浏览器.newPage({ viewport: { width: 1200, height: 800 } });

@@ -1,7 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-const { chromium } = await import("file:///C:/Users/Administrator/.codex/skills/implicit-cad/scripts/packages/implicitjs/node_modules/playwright/index.mjs");
+import { chromium } from "./浏览器运行库-PlaywrightLoader.mjs";
 const 目录 = dirname(fileURLToPath(import.meta.url));
 const [机械手, 空间站, 无人机] = await Promise.all(["八轴机械手项目-EightAxisRobotProject.json", "环形空间站项目-RingStationProject.json", "无人机厂房巡检项目-DroneFactoryInspectionProject.json"].map(文件 => readFile(join(目录, 文件), "utf8").then(JSON.parse)));
 const 浏览器 = await chromium.launch({ channel: "msedge", headless: false });

@@ -2,7 +2,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { writeFile } from "node:fs/promises";
 
-const { chromium } = await import("file:///C:/Users/Administrator/.codex/skills/implicit-cad/scripts/packages/implicitjs/node_modules/playwright/index.mjs");
+import { chromium } from "./浏览器运行库-PlaywrightLoader.mjs";
 const 目录 = dirname(fileURLToPath(import.meta.url));
 const 浏览器 = await chromium.launch({ channel: "msedge", headless: false, args: ["--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows", "--disable-features=CalculateNativeWinOcclusion"] });
 const 结果 = { 时间: new Date().toISOString(), 错误: [], 网络请求: [], 检查: {} };

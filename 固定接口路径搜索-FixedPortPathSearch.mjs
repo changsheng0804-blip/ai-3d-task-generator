@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import * as 三维 from "file:///C:/Users/Administrator/.codex/skills/implicit-cad/scripts/packages/implicitjs/node_modules/three/build/three.module.js";
+import * as 三维 from "three";
 
 const 目录 = dirname(fileURLToPath(import.meta.url));
 const 项目 = JSON.parse(await readFile(join(目录, "八轴机械手项目-EightAxisRobotProject.json"), "utf8"));

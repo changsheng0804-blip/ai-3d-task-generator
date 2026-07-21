@@ -3,7 +3,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { writeFile } from "node:fs/promises";
 
 console.log("正在启动离线浏览器验收……");
-const { chromium } = await import("file:///C:/Users/Administrator/.codex/skills/implicit-cad/scripts/packages/implicitjs/node_modules/playwright/index.mjs");
+import { chromium } from "./浏览器运行库-PlaywrightLoader.mjs";
 const 目录 = dirname(fileURLToPath(import.meta.url));
 let 浏览器;
 try {
